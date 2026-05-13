@@ -1,0 +1,57 @@
+{
+  "origem": {
+    "nome": "Trindade - GO",
+    "cep": "75390635",
+    "lat": -16.6512,
+    "lon": -49.4868,
+    "coordenadas_estimadas": true
+  },
+  "targets": [
+    {
+      "nome": "TJGO - Estágio TI",
+      "plataforma": "cniee",
+      "url": "https://pp.ciee.org.br/vitrine/13949/detalhe",
+      "lat": -16.6869,
+      "lon": -49.2648,
+      "coordenadas_estimadas": true,
+      "selectors": {
+        "btn_inscricao": "#btn-participar"
+      },
+      "imgs": {
+        "btn_inscricao": "./assets/tjgo_btn_enviar.png",
+        "captcha": "./assets/captcha_ciee.png"
+      }
+    },
+    {
+      "nome": "IEL GO - Vagas Industriais",
+      "plataforma": "iel",
+      "url": "https://ielcarreiras.com.br/",
+      "lat": -16.7602,
+      "lon": -49.2796,
+      "coordenadas_estimadas": true,
+      "selectors": {
+        "btn_vaga": ".vaga-item-link",
+        "btn_login": "button[type='submit']"
+      },
+      "imgs": {
+        "btn_vaga": "./assets/iel_btn_vaga.png",
+        "login_social": "./assets/google_login.png"
+      }
+    },
+    {
+      "nome": "Portal Aparecida - Vagas Regionais",
+      "plataforma": "outro",
+      "url": "https://www.portalaparecida.com.br/vagas-de-emprego/",
+      "lat": -16.8237,
+      "lon": -49.2466,
+      "coordenadas_estimadas": true,
+      "selectors": {
+        "btn_vaga": ".job-listing a",
+        "btn_enviar": "button[type='submit']"
+      },
+      "imgs": {
+        "btn_enviar": "./assets/portalaparecida_btn_enviar.png"
+      }
+    }
+  ]
+}
