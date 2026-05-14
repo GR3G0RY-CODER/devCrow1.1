@@ -56,6 +56,18 @@ try:
 except ImportError:  # pragma: no cover - dependência opcional em tempo de importação
     Nominatim = None
 
+try:
+    from interRelacionamento.visual_sync import sync_visual_click, SyncClickConfig
+except ImportError:  # pragma: no cover - módulo de automação híbrida
+    sync_visual_click = None
+    SyncClickConfig = None
+
+try:
+    from interRelacionamento.visual_sync import sync_visual_click, SyncClickConfig
+except ImportError:  # pragma: no cover - módulo de automação híbrida
+    sync_visual_click = None
+    SyncClickConfig = None
+
 
 CHALLENGE_KEYWORDS = (
     "captcha",
@@ -572,10 +584,28 @@ class HybridAutomationAgent:
         )
 
     def _process_visual_actions(self, target: BrowserTarget) -> None:
+        if sync_visual_click is None:
+            return
+
+        sync_config = SyncClickConfig(
+            timeout_segundos=10,
+            confianca_minima=0.8,
+            vbox_window_title=self.config.virtualbox_window_title,
+        )
+
         for chave, imagem_path in target.images.items():
             seletor_css = target.selectors.get(chave)
-            if self.localizar_e_clicar(imagem_path, seletor_css, target.url):
-                break
+            try:
+                resultado = sync_visual_click(
+                    imagem_path,
+                    sync_config,
+                    seletor_css,
+                    target.url,
+                )
+                if resultado:
+                    break
+            except Exception:
+                continue
 
     def _load_text_and_intervention_pause(self) -> None:
         self.alert_pause_gate.pause_if_requested()

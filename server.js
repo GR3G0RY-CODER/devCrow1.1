@@ -21,6 +21,7 @@ import pino                   from 'pino';
 import pinoHttp               from 'pino-http';
 import 'dotenv/config';
 import { MonitorService }     from './MonitorService.js';
+import { buildMonitorRouter } from './interRelacionamento/monitor.routes.js';
 
 // ─── Logger ──────────────────────────────────────────────────
 const logger = pino({
@@ -38,8 +39,8 @@ const SCHEMA               = 'job_automation';
 // ─── PostgreSQL Pool ──────────────────────────────────────────
 const db = new Pool({
     host:     process.env.DB_HOST     ?? 'localhost',
-    port:     parseInt(process.env.DB_PORT ?? '5432', 10),
-    database: process.env.DB_NAME     ?? 'job_automation',
+    port:     parseInt(process.env.DB_PORT ?? '5433', 10),
+    database: process.env.DB_NAME     ?? 'devcrow_db',
     user:     process.env.DB_USER     ?? 'postgres',
     password: process.env.DB_PASSWORD ?? '',
     max:      parseInt(process.env.DB_POOL_MAX ?? '20', 10),
@@ -84,6 +85,9 @@ const monitorService = new MonitorService({
     threshold: GATILHO_77_THRESHOLD,
     intervalMs: parseInt(process.env.MONITOR_INTERVAL_MS ?? '15000', 10),
 });
+
+// ─── Roteador de Monitoramento ──────────────────────────────
+app.use('/monitor', buildMonitorRouter({ db, io, monitorService, logger }));
 
 // ─── Schemas Zod ─────────────────────────────────────────────
 

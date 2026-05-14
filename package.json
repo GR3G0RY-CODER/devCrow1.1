@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "description": "Sistema de Automação Híbrida de Candidaturas de Emprego",
   "type": "module",
-  "main": "src/server.js",
+  "main": "server.js",
   "scripts": {
-    "start":       "node src/server.js",
-    "dev":         "node --watch src/server.js",
+    "start":       "node server.js",
+    "dev":         "node --watch server.js",
     "db:migrate":  "psql $DATABASE_URL -f database/migrations/schema.sql",
     "db:seed":     "psql $DATABASE_URL -f database/seeds/seed.sql",
     "lint":        "eslint src/",

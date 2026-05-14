@@ -1,0 +1,26 @@
+{
+  "session_id": "e9fb45f2-fd72-4367-92c0-f967c22a3f93",
+  "results": [
+    {
+      "status": "completed",
+      "url": "https://pp.ciee.org.br/vitrine/13949/detalhe",
+      "company_name": null,
+      "coordinates": null,
+      "captured_at": "2026-05-14T03:51:11.438218+00:00"
+    },
+    {
+      "status": "completed",
+      "url": "https://ielcarreiras.com.br/",
+      "company_name": null,
+      "coordinates": null,
+      "captured_at": "2026-05-14T03:51:14.332993+00:00"
+    },
+    {
+      "status": "completed",
+      "url": "https://www.portalaparecida.com.br/vagas-de-emprego/",
+      "company_name": null,
+      "coordinates": null,
+      "captured_at": "2026-05-14T03:51:16.458181+00:00"
+    }
+  ]
+}

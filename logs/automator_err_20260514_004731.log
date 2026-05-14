@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\Users\Administrador\Desktop\devCrow1.1\automator.py", line 749, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\Administrador\Desktop\devCrow1.1\automator.py", line 743, in main
+    results = agent.run(targets)
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrador\Desktop\devCrow1.1\automator.py", line 690, in run
+    results.append(self.run_target(target))
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrador\Desktop\devCrow1.1\automator.py", line 626, in run_target
+    self._process_visual_actions(target)
+  File "C:\Users\Administrador\Desktop\devCrow1.1\automator.py", line 590, in _process_visual_actions
+    sync_config = SyncClickConfig(
+                  ^^^^^^^^^^^^^^^^
+TypeError: SyncClickConfig.__init__() got an unexpected keyword argument 'confianca'
